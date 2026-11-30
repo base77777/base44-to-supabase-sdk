@@ -95,3 +95,5 @@ pids
 
 # TernJS port file
 .tern-port
+# Imported media library files (downloaded on the server)
+media/

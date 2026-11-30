@@ -61,6 +61,7 @@ export const footerGroups = [
       { label: 'درباره ما', to: '/about' },
       { label: 'فروشگاه', to: '/shop' },
       { label: 'خروجی محصولات (CSV)', to: '/export' },
+      { label: 'کتابخانه رسانه', to: '/media' },
       { label: 'سوالات متداول', to: '/terms' },
     ],
   },
