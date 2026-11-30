@@ -77,6 +77,41 @@ const user = await User.me(); // Works immediately
 const custom = await YourCustomEntity.create(data); // Works immediately
 ```
 
+## 🎬 Media Library & remote video import
+
+`integrations.Core.UploadFile` stores files in the public `media` bucket and returns the
+public URL, so existing Base44 code keeps working:
+
+```js
+const { file_url } = await base44.integrations.Core.UploadFile({ file });
+```
+
+To pull a video from a URL (for example a signed Cloudflare R2 link) without downloading
+it in the browser, call the backend function. It streams the download to disk, verifies
+the MP4 container, streams it into Storage unchanged (no re-encoding) and reports
+progress for both phases:
+
+```js
+import { importRemoteVideo } from "./src/functions/importRemoteVideo.js";
+
+const result = await importRemoteVideo({
+  videoUrl: "https://.../video.mp4?X-Amz-Signature=...",
+  onProgress: ({ phase, bytes, total, percent }) =>
+    console.log(phase, percent),
+});
+// { file_url, bucket, path, file_name, size, content_type, source_url }
+```
+
+Environment:
+
+- `VITE_STORAGE_BUCKET` - bucket name (default `media`, created as a public bucket on first upload)
+- `VITE_STORAGE_PUBLIC_URL` - public origin used in returned URLs (defaults to `VITE_SUPABASE_URL`)
+- `MAX_REMOTE_IMPORT_BYTES` - import size limit (default 50 MB)
+
+Limits: Storage rejects files above the project's file size limit (50 MB by default,
+raised per project on paid plans) - raise `MAX_REMOTE_IMPORT_BYTES` together with it. A
+signed source URL must still be valid when the import runs.
+
 ## 📊 Benefits
 
 | Feature            | Base44   | Self-Hosted with SDK |
@@ -117,7 +152,7 @@ const custom = await YourCustomEntity.create(data); // Works immediately
 
 - 🚧 **InvokeLLM** - Placeholder with OpenAI implementation guide
 - 🚧 **SendEmail** - Placeholder with Resend/SendGrid implementation guide
-- 🚧 **UploadFile** - Placeholder with Supabase Storage implementation guide
+- ✅ **UploadFile** - Streams into the public Supabase Storage media bucket and returns the public URL. `src/functions/importRemoteVideo.js` imports a video straight from a remote URL server-side (no browser download), with progress reporting
 - 🚧 **GenerateImage** - Placeholder with DALL-E implementation guide
 - 🚧 **ExtractDataFromUploadedFile** - Placeholder with OCR implementation guide
 
@@ -139,8 +174,7 @@ All integration functions are implemented as intelligent placeholders that:
 
 1. **InvokeLLM**: Replace placeholder with OpenAI API calls
 2. **SendEmail**: Replace placeholder with Resend, SendGrid, or similar service
-3. **UploadFile**: Replace placeholder with Supabase Storage implementation
-4. **GenerateImage**: Replace placeholder with DALL-E, Stability AI, or similar
+3. **GenerateImage**: Replace placeholder with DALL-E, Stability AI, or similar
 5. **ExtractDataFromUploadedFile**: Replace placeholder with OCR service
 
 **Why Placeholders?**

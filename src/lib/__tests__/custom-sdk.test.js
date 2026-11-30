@@ -90,6 +90,13 @@ vi.mock('@supabase/supabase-js', () => ({
   }))
 }))
 
+// Storage upload is covered by storage/import tests; here it is stubbed.
+vi.mock('../storage.js', () => ({
+  uploadFileToStorage: vi.fn(async (file) => ({
+    file_url: `https://storage.example/media/${file.name}`,
+  })),
+}))
+
 import { CustomEntity, UserEntity } from '../custom-sdk.js'
 
 describe('CustomEntity', () => {
@@ -359,15 +366,20 @@ describe('Integration Functions', () => {
     expect(result.note).toContain('not yet implemented')
   })
 
-  it('should provide placeholder for UploadFile', async () => {
+  it('should upload a file into the media bucket via UploadFile', async () => {
+    const { uploadFileToStorage } = await import('../storage.js')
+    uploadFileToStorage.mockResolvedValueOnce({
+      file_url: 'https://storage.example/media/uploads/2026/11/test.jpg'
+    })
+
     const { createCustomClient } = await import('../custom-sdk.js')
     const client = createCustomClient()
-    
+
     const mockFile = { name: 'test.jpg', size: 1024, type: 'image/jpeg' }
     const result = await client.integrations.Core.UploadFile({ file: mockFile })
-    
-    expect(result.file_url).toBeDefined()
-    expect(result.note).toContain('not yet implemented')
+
+    expect(uploadFileToStorage).toHaveBeenCalledWith(mockFile)
+    expect(result.file_url).toBe('https://storage.example/media/uploads/2026/11/test.jpg')
   })
 
   it('should provide placeholder for GenerateImage', async () => {

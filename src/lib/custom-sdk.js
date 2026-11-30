@@ -1,29 +1,6 @@
 import { supabase } from "./supabase-client.js";
-import { createClient } from "@supabase/supabase-js";
-
-// Handle both Vite (import.meta.env) and Node.js (process.env) environments
-const getEnvVar = (key, defaultValue) => {
-  if (typeof import.meta !== "undefined" && import.meta.env) {
-    return import.meta.env[key] || defaultValue;
-  }
-  return process.env[key] || defaultValue;
-};
-
-// Create service role client for admin operations (bypasses RLS)
-const supabaseUrl = getEnvVar("VITE_SUPABASE_URL", "http://127.0.0.1:54321");
-const supabaseServiceKey = getEnvVar(
-  "VITE_SUPABASE_SERVICE_ROLE_KEY",
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU"
-);
-const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey, {
-  auth: {
-    autoRefreshToken: false,
-    persistSession: false,
-  },
-  db: {
-    schema: "public",
-  },
-});
+import { supabaseAdmin } from "./supabase-admin.js";
+import { uploadFileToStorage } from "./storage.js";
 
 // Test service role access on initialization (silent)
 supabaseAdmin
@@ -833,38 +810,7 @@ export function createCustomClient() {
           };
         },
 
-        UploadFile: async ({ file }) => {
-          console.warn(
-            "UploadFile called with file:",
-            file?.name,
-            file?.size,
-            file?.type
-          );
-
-          // TODO: Replace with Supabase Storage upload
-          // Example implementation:
-          // const fileName = `${Date.now()}_${file.name}`;
-          // const { data, error } = await supabase.storage
-          //   .from('uploads')
-          //   .upload(fileName, file);
-          //
-          // if (error) throw error;
-          //
-          // const { data: { publicUrl } } = supabase.storage
-          //   .from('uploads')
-          //   .getPublicUrl(fileName);
-          //
-          // return { file_url: publicUrl };
-
-          // Mock response for now
-          const mockUrl = `https://mock-storage.supabase.co/uploads/${Date.now()}_${
-            file?.name || "file"
-          }`;
-          return {
-            file_url: mockUrl,
-            note: "File upload integration not yet implemented - this is a mock URL",
-          };
-        },
+        UploadFile: async ({ file }) => uploadFileToStorage(file),
 
         GenerateImage: async ({ prompt }) => {
           console.warn("GenerateImage called with prompt:", prompt);
