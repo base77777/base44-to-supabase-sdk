@@ -1,0 +1,531 @@
+/* ==========================================================================
+   WooCommerce bridge
+   Maps WooCommerce's own markup (variation forms, cart tables, notices,
+   pagination) onto the approved design. Nothing here changes the design of the
+   ported components — it only styles what WooCommerce generates.
+   ========================================================================== */
+
+/* ---- utilities ---------------------------------------------------------- */
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cl-notices {
+  margin-block: 1rem;
+}
+
+.woocommerce-error,
+.woocommerce-message,
+.woocommerce-info {
+  list-style: none;
+  margin: 0 0 0.8rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.woocommerce-message {
+  border-inline-start: 3px solid var(--rose);
+}
+
+.woocommerce-error {
+  border-inline-start: 3px solid #b4553f;
+}
+
+.woocommerce-info {
+  border-inline-start: 3px solid var(--taupe);
+}
+
+.woocommerce-error::before,
+.woocommerce-message::before,
+.woocommerce-info::before {
+  display: none;
+}
+
+/* ---- shop loop ---------------------------------------------------------- */
+
+.woocommerce nav.woocommerce-pagination {
+  margin-top: clamp(1.8rem, 4vw, 3rem);
+}
+
+.woocommerce nav.woocommerce-pagination ul {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 0;
+}
+
+.woocommerce nav.woocommerce-pagination ul li {
+  border: 0;
+}
+
+.woocommerce nav.woocommerce-pagination ul li a,
+.woocommerce nav.woocommerce-pagination ul li span {
+  display: grid;
+  place-items: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  font-size: var(--fs-xs);
+  color: var(--ink);
+  transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.woocommerce nav.woocommerce-pagination ul li span.current,
+.woocommerce nav.woocommerce-pagination ul li a:hover {
+  background: var(--onyx);
+  border-color: var(--onyx);
+  color: var(--cream);
+}
+
+/* ---- filter controls (checkbox-driven, styled as the design's controls) --- */
+
+.filter-check input,
+.filter-swatch input,
+.filter-size input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.filter-swatch {
+  cursor: pointer;
+}
+
+.filter-swatch input:focus-visible + span,
+.filter-size input:focus-visible,
+.filter-check input:focus-visible + .filter-check__box {
+  outline: 2px solid var(--onyx);
+  outline-offset: 2px;
+}
+
+.filter-size {
+  cursor: pointer;
+}
+
+.filter-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--onyx);
+  background: var(--onyx);
+  color: var(--cream);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.filter-reset:hover {
+  background: transparent;
+  color: var(--onyx);
+}
+
+.filter-reset--clear {
+  margin-top: 0.5rem;
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink-muted);
+}
+
+.filter-reset--clear:hover {
+  background: transparent;
+  border-color: var(--onyx);
+  color: var(--onyx);
+}
+
+/* ---- single product: WooCommerce form ----------------------------------- */
+
+.pdp .woocommerce-variation-price,
+.pdp .woocommerce-variation-availability,
+.pdp .woocommerce-variation-description {
+  font-size: var(--fs-sm);
+  color: var(--ink-muted);
+  margin-block: 0.4rem;
+}
+
+.pdp .woocommerce-variation-price .price {
+  display: none; /* the price row above already shows it */
+}
+
+.pdp form.cart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-block: 1.2rem;
+}
+
+.pdp .variations {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.8rem;
+}
+
+.pdp .variations th,
+.pdp .variations td {
+  display: block;
+  padding: 0;
+  text-align: start;
+  border: 0;
+}
+
+.pdp .variations tr {
+  display: block;
+  margin-bottom: 1.1rem;
+}
+
+.pdp .variations .label {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 0.55rem;
+}
+
+.pdp .variations select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.pdp .variations select.pdp__select--hidden {
+  display: none;
+}
+
+.pdp__option-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pdp__option-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 46px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  font-size: var(--fs-xs);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease-out), background var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.pdp__option-btn:hover:not(:disabled) {
+  border-color: var(--onyx);
+}
+
+.pdp__option-btn.is-active {
+  background: var(--onyx);
+  border-color: var(--onyx);
+  color: var(--cream);
+}
+
+.pdp__option-btn.is-out,
+.pdp__option-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.pdp__option-btn .pdp__color {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(37, 35, 35, 0.18);
+}
+
+.pdp .reset_variations {
+  display: inline-block;
+  margin-top: 0.3rem;
+  font-size: var(--fs-xxs);
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--line-strong);
+}
+
+/* WooCommerce paints `.button.alt` purple with higher specificity, so the brand
+   colours are declared again at matching specificity. */
+.pdp .single_add_to_cart_button,
+.woocommerce .pdp button.single_add_to_cart_button.button.alt {
+  flex: 1 1 220px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--onyx);
+  background: var(--onyx);
+  color: var(--cream);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.pdp .single_add_to_cart_button:hover,
+.woocommerce .pdp button.single_add_to_cart_button.button.alt:hover {
+  background: transparent;
+  color: var(--onyx);
+}
+
+.pdp .single_add_to_cart_button.disabled,
+.pdp .single_add_to_cart_button:disabled,
+.woocommerce .pdp button.single_add_to_cart_button.button.alt.disabled,
+.woocommerce .pdp button.single_add_to_cart_button.button.alt:disabled,
+.woocommerce .pdp button.single_add_to_cart_button.button.alt.disabled:hover {
+  background: var(--onyx);
+  color: var(--cream);
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Quantity stepper: WooCommerce's input plus the buttons site.js adds. */
+.quantity.qty {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  height: 48px;
+}
+
+.quantity.qty .qty__btn {
+  width: 38px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease-out);
+}
+
+.quantity.qty .qty__btn:hover {
+  background: var(--cream-deep);
+}
+
+.quantity.qty input.qty {
+  width: 46px;
+  height: 100%;
+  border: 0;
+  text-align: center;
+  font: inherit;
+  font-size: var(--fs-sm);
+  background: transparent;
+  -moz-appearance: textfield;
+}
+
+.quantity.qty input.qty::-webkit-outer-spin-button,
+.quantity.qty input.qty::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.pdp .woocommerce-variation-add-to-cart {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+/* ---- cart / checkout / account endpoints -------------------------------- */
+
+.woo-endpoint {
+  padding-block: 1rem clamp(2.5rem, 5vw, 4rem);
+}
+
+.woo-endpoint .woocommerce {
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.woo-endpoint table.shop_table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.woo-endpoint table.shop_table th,
+.woo-endpoint table.shop_table td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: middle;
+  font-size: var(--fs-sm);
+}
+
+.woo-endpoint table.shop_table thead th {
+  background: var(--cream);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.woo-endpoint table.shop_table img {
+  width: 64px;
+  height: auto;
+  object-fit: cover;
+}
+
+.woo-endpoint .cart_item .product-name a {
+  color: var(--ink);
+}
+
+.woo-endpoint .cart_item .product-name a:hover {
+  color: var(--rose-deep);
+}
+
+.woo-endpoint .cart_totals,
+.woo-endpoint .woocommerce-checkout-review-order {
+  margin-top: 1.6rem;
+}
+
+.woo-endpoint .cart_totals h2,
+.woo-endpoint .woocommerce-checkout-review-order h2 {
+  font-size: var(--fs-h3);
+  margin-bottom: 0.8rem;
+}
+
+.woo-endpoint .cart_totals table th,
+.woo-endpoint .cart_totals table td {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.woo-endpoint .wc-proceed-to-checkout {
+  margin-top: 1rem;
+}
+
+.woo-endpoint .button,
+body .woo-endpoint a.button.alt,
+body .woo-endpoint button.button.alt,
+.woo-endpoint .wc-block-components-button,
+.woo-endpoint input[type='submit'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--onyx);
+  background: var(--onyx);
+  color: var(--cream);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: background var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+
+.woo-endpoint .button:hover,
+body .woo-endpoint a.button.alt:hover,
+body .woo-endpoint button.button.alt:hover,
+.woo-endpoint input[type='submit']:hover {
+  background: transparent;
+  color: var(--onyx);
+}
+
+.woo-endpoint .coupon {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.woo-endpoint input[type='text'],
+.woo-endpoint input[type='email'],
+.woo-endpoint input[type='tel'],
+.woo-endpoint input[type='password'],
+.woo-endpoint input[type='number'],
+.woo-endpoint select,
+.woo-endpoint textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line-strong);
+  background: var(--white);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--ink);
+}
+
+.woo-endpoint .form-row {
+  margin-bottom: 0.9rem;
+}
+
+.woo-endpoint label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}
+
+.woo-endpoint .woocommerce-form-login,
+.woo-endpoint .woocommerce-form-register,
+.woo-endpoint form.checkout {
+  border: 1px solid var(--line);
+  background: var(--white);
+  padding: clamp(1.1rem, 3vw, 1.8rem);
+}
+
+.woo-endpoint #order_review_heading,
+.woo-endpoint h3 {
+  font-size: var(--fs-h3);
+}
+
+/* ---- accessibility ------------------------------------------------------ */
+
+.pdp__option-btn:focus-visible,
+.filter-reset:focus-visible,
+.woo-endpoint .button:focus-visible {
+  outline: 2px solid var(--onyx);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pdp__option-btn,
+  .filter-reset,
+  .woo-endpoint .button,
+  .quantity.qty .qty__btn {
+    transition: none;
+  }
+}
+
+/* Coupon note: shown when an installment gateway hides the coupon area. */
+.cl-coupon-gateway-note {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border-inline-start: 3px solid var(--rose, #d8a9a8);
+  background: var(--cream, #f7f1eb);
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+}

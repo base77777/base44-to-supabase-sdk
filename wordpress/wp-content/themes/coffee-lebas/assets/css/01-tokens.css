@@ -1,0 +1,81 @@
+/* ==========================================================================
+   COFFEE LEBAS — design tokens
+   "Silk & Stone": cream foundation, dusty rose accent, onyx ink, taupe detail.
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --cream: #f7f1eb;
+  --cream-deep: #efe6dc;
+  --white: #ffffff;
+  --rose: #d8a9a8;
+  --rose-soft: #ecd3d2;
+  --rose-deep: #c08e8d;
+  --taupe: #9b8278;
+  --taupe-soft: #c9b6ad;
+  --onyx: #252323;
+  --onyx-soft: #4a4340;
+
+  /* Ink */
+  --ink: var(--onyx);
+  --ink-muted: #6f625c;
+  --ink-subtle: var(--taupe);
+
+  /* Surfaces */
+  --surface: var(--cream);
+  --surface-raised: var(--white);
+
+  /* Hairlines */
+  --line: rgba(155, 130, 120, 0.26);
+  --line-strong: rgba(155, 130, 120, 0.45);
+  --line-ink: rgba(37, 35, 35, 0.12);
+
+  /* Type */
+  --font-body: 'Vazirmatn Variable', 'Vazirmatn', system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+  --font-display: 'Vazirmatn Variable', 'Vazirmatn', system-ui, sans-serif;
+  --font-latin: Georgia, 'Times New Roman', 'Iowan Old Style', serif;
+
+  --fs-display: clamp(2.5rem, 6vw, 5rem);
+  --fs-h1: clamp(2rem, 4.4vw, 3.4rem);
+  --fs-h2: clamp(1.6rem, 3vw, 2.5rem);
+  --fs-h3: clamp(1.15rem, 1.9vw, 1.5rem);
+  --fs-body: 1rem;
+  --fs-sm: 0.9rem;
+  --fs-xs: 0.78rem;
+  --fs-xxs: 0.68rem;
+
+  --tracking-latin: 0.3em;
+  --tracking-label: 0.14em;
+
+  /* Space */
+  --gutter: clamp(1.15rem, 4vw, 4.5rem);
+  --section-y: clamp(3.4rem, 7vw, 7rem);
+  --stack-1: 0.5rem;
+  --stack-2: 0.9rem;
+  --stack-3: 1.4rem;
+  --stack-4: 2.2rem;
+  --stack-5: 3.4rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur: 0.45s;
+
+  /* Chrome */
+  --header-h: 74px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --shadow-soft: 0 18px 60px -30px rgba(37, 35, 35, 0.35);
+  --shadow-panel: -20px 0 60px -30px rgba(37, 35, 35, 0.45);
+  --z-header: 60;
+  --z-overlay: 80;
+  --z-drawer: 90;
+  --z-modal: 100;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --header-h: 62px;
+  }
+}

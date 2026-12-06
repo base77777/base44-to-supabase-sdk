@@ -1,0 +1,24 @@
+/*
+Theme Name: Coffee Lebas
+Theme URI: https://coffeelebas.ir
+Author: Coffee Lebas
+Author URI: https://coffeelebas.ir
+Description: کافه لباس — قالب اختصاصی فروشگاه پوشاک زنانه با ووکامرس، طراحی مینیمال و راست‌به‌چپ. Premium Persian fashion storefront for WooCommerce with a scroll-driven cinematic hero.
+Version: 1.2.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: coffee-lebas
+Tags: e-commerce, rtl-language-support, custom-menu, custom-logo, featured-images, translation-ready
+WC requires at least: 8.0
+WC tested up to: 9.5
+*/
+
+/*
+ * This file only carries the theme header required by WordPress.
+ * All styles are modular files under assets/css/ and are enqueued in order
+ * from inc/enqueue.php (tokens → base → layout → home → shop → cart → content
+ * → woocommerce). Edit those files, not this one.
+ */
