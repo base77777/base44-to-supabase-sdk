@@ -285,11 +285,13 @@ function cl_classic_store_page_content( $content ) {
 	}
 
 	if ( is_cart() && has_block( 'woocommerce/cart', $content ) ) {
-		return do_shortcode( '[woocommerce_cart]' );
+		// Return the shortcode unexpanded: do_shortcode runs after wpautop on
+		// the_content, so the generated markup is not wrapped in stray <p>/<br>.
+		return '[woocommerce_cart]';
 	}
 
 	if ( is_checkout() && has_block( 'woocommerce/checkout', $content ) ) {
-		return do_shortcode( '[woocommerce_checkout]' );
+		return '[woocommerce_checkout]';
 	}
 
 	return $content;
